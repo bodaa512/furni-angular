@@ -1,0 +1,130 @@
+<!-- Hero Banner -->
+<div class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="text-white fw-bold display-4 mb-2">Contact Us</h1>
+        <p class="text-white-50 mb-0">Have questions about our furniture designs or custom orders? Reach out to our team.</p>
+      </div>
+      <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-lg-end mb-0">
+            <li class="breadcrumb-item"><a routerLink="/home" class="text-white-50 text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Contact Us</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Info & Form Section -->
+<div class="py-5 bg-light">
+  <div class="container py-4">
+    <div class="row g-4 mb-5">
+      
+      <!-- Card 1: Location -->
+      <div class="col-md-4">
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white text-center h-100">
+          <div class="icon-box bg-light text-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-location-dot fs-4"></i>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">Our Showroom</h5>
+          <p class="text-muted small mb-0">43 Raymouth Rd. Baltemoer, London 3910</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Email -->
+      <div class="col-md-4">
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white text-center h-100">
+          <div class="icon-box bg-light text-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-regular fa-envelope fs-4"></i>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">Email Support</h5>
+          <p class="text-muted small mb-0">support&#64;furni.com / info&#64;furni.com</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Phone -->
+      <div class="col-md-4">
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white text-center h-100">
+          <div class="icon-box bg-light text-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-phone fs-4"></i>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">Call Us Anytime</h5>
+          <p class="text-muted small mb-0">+1 294 3925 3939 (Mon-Sat 9am-8pm)</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Form & Map Grid -->
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <div class="card border-0 rounded-4 shadow-sm p-4 p-md-5 bg-white">
+          <h3 class="fw-bold text-dark mb-2">Send Us A Message</h3>
+          <p class="text-muted mb-4">We usually respond within 24 hours.</p>
+
+          <div *ngIf="submitted" class="alert alert-success alert-dismissible fade show mb-4 rounded-3" role="alert">
+            <i class="fa-solid fa-circle-check me-2 fs-5"></i> Thank you! Your message has been sent successfully.
+            <button type="button" class="btn-close" (click)="submitted = false"></button>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger mb-4 rounded-3" role="alert">
+            <i class="fa-solid fa-circle-exclamation me-2"></i> {{ errorMessage }}
+          </div>
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold text-dark">First name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg fs-6" placeholder="Your first name" [(ngModel)]="formData.firstName" name="firstName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold text-dark">Last name</label>
+                <input type="text" class="form-control form-control-lg fs-6" placeholder="Your last name" [(ngModel)]="formData.lastName" name="lastName" />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Email address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control form-control-lg fs-6" placeholder="your.email@example.com" [(ngModel)]="formData.email" name="email" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Subject</label>
+                <input type="text" class="form-control form-control-lg fs-6" placeholder="Order Inquiry, Custom Design, etc." [(ngModel)]="formData.subject" name="subject" />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Message <span class="text-danger">*</span></label>
+                <textarea class="form-control form-control-lg fs-6" rows="5" placeholder="Write your message here..." [(ngModel)]="formData.message" name="message" required></textarea>
+              </div>
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                  <i class="fa-solid fa-paper-plane me-2"></i> Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Map & Hours -->
+      <div class="col-lg-5">
+        <div class="card border-0 rounded-4 shadow-sm overflow-hidden bg-white p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <h4 class="fw-bold text-dark mb-3">Visit Our Design Studio</h4>
+            <p class="text-muted small mb-4">Experience our wood grains, upholstery textiles, and ergonomic chair models in person.</p>
+          </div>
+          <div class="rounded-4 overflow-hidden mb-3" style="height: 320px;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2seg!4v1650000000000!5m2!1sen!2seg"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

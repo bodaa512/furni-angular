@@ -1,0 +1,238 @@
+<!-- Toast Notification -->
+<div
+  *ngIf="cartService.lastAddedNotification().show"
+  class="position-fixed top-0 end-0 p-3"
+  style="z-index: 2000;"
+>
+  <div class="toast show align-items-center text-white bg-success border-0 shadow-lg rounded-3" role="alert">
+    <div class="d-flex">
+      <div class="toast-body d-flex align-items-center">
+        <i class="fa-solid fa-circle-check fs-5 me-2"></i>
+        <span>{{ cartService.lastAddedNotification().message }}</span>
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        (click)="cartService.lastAddedNotification.set({show: false, message: ''})"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<!-- Shop Banner -->
+<div class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="text-white fw-bold display-4 mb-2">Shop Furniture</h1>
+        <p class="text-white-50 mb-0">Discover our handcrafted designer furniture collection made for modern homes.</p>
+      </div>
+      <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-lg-end mb-0">
+            <li class="breadcrumb-item"><a routerLink="/home" class="text-white-50 text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Shop</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shop Content -->
+<div class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Filters & Search Toolbar -->
+    <div class="row g-3 mb-5 align-items-center bg-white p-3 rounded-4 shadow-sm">
+      <!-- Search Input -->
+      <div class="col-md-4">
+        <div class="input-group">
+          <span class="input-group-text bg-light border-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+          <input
+            type="text"
+            class="form-control bg-light border-0"
+            placeholder="Search chairs, sofas, desks..."
+            [(ngModel)]="searchQuery"
+            name="searchQuery"
+          />
+        </div>
+      </div>
+
+      <!-- Categories Pills -->
+      <div class="col-md-5">
+        <div class="d-flex flex-wrap gap-2 justify-content-md-center">
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 fw-semibold"
+            [class.btn-success]="selectedCategory() === 'all'"
+            [class.btn-outline-secondary]="selectedCategory() !== 'all'"
+            (click)="setCategory('all')"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 fw-semibold"
+            [class.btn-success]="selectedCategory() === 'chair'"
+            [class.btn-outline-secondary]="selectedCategory() !== 'chair'"
+            (click)="setCategory('chair')"
+          >
+            Chairs
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 fw-semibold"
+            [class.btn-success]="selectedCategory() === 'sofa'"
+            [class.btn-outline-secondary]="selectedCategory() !== 'sofa'"
+            (click)="setCategory('sofa')"
+          >
+            Sofas
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 fw-semibold"
+            [class.btn-success]="selectedCategory() === 'desk'"
+            [class.btn-outline-secondary]="selectedCategory() !== 'desk'"
+            (click)="setCategory('desk')"
+          >
+            Tables & Desks
+          </button>
+        </div>
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="col-md-3 text-md-end">
+        <select class="form-select bg-light border-0" [(ngModel)]="sortBy" name="sortBy">
+          <option value="default">Sort by: Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4" *ngIf="filteredProducts().length > 0; else noProducts">
+      <div class="col-12 col-sm-6 col-lg-3" *ngFor="let product of filteredProducts()">
+        <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden product-card" (click)="openProductModal(product)">
+          <div class="position-relative bg-white text-center p-4" style="height: 220px;">
+            <img [src]="product.image" [alt]="product.name" class="img-fluid w-100 h-100 rounded-3" style="object-fit: cover;" />
+            <span *ngIf="product.featured" class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark">
+              Featured
+            </span>
+          </div>
+
+          <div class="card-body p-4 bg-white d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge bg-light text-secondary text-uppercase" style="font-size: 0.7rem;">{{ product.category }}</span>
+                <span class="small text-warning"><i class="fa-solid fa-star me-1"></i>{{ product.rating }}</span>
+              </div>
+              <h5 class="card-title fw-bold text-dark mb-1 text-truncate">{{ product.name }}</h5>
+              <p class="card-text text-muted small text-truncate-2 mb-3">{{ product.description }}</p>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <strong class="fs-5 text-success">${{ product.price.toFixed(2) }}</strong>
+              <button
+                type="button"
+                class="btn btn-dark btn-sm rounded-circle p-2"
+                style="width: 38px; height: 38px;"
+                title="Add to Cart"
+                (click)="onAddToCart(product, $event)"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Products Found State -->
+    <ng-template #noProducts>
+      <div class="text-center py-5 bg-white rounded-4 shadow-sm my-4">
+        <i class="fa-solid fa-box-open fs-1 text-muted mb-3 d-block"></i>
+        <h4 class="text-dark fw-bold">No Products Found</h4>
+        <p class="text-muted">Try changing your search keywords or category filters.</p>
+        <button class="btn btn-success rounded-pill px-4" (click)="searchQuery.set(''); selectedCategory.set('all')">
+          Reset Filters
+        </button>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+<!-- Product Details Modal -->
+<div *ngIf="selectedProduct" class="modal-backdrop fade show" style="z-index: 1050;"></div>
+<div
+  *ngIf="selectedProduct"
+  class="modal show d-block"
+  tabindex="-1"
+  style="z-index: 1055;"
+  (click)="closeModal()"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+      <div class="modal-header border-0 bg-light p-4">
+        <h5 class="modal-title fw-bold">{{ selectedProduct.name }}</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6 text-center bg-light p-4 rounded-4">
+            <img [src]="selectedProduct.image" [alt]="selectedProduct.name" class="img-fluid rounded-4 shadow-sm" style="max-height: 280px; width: 100%; object-fit: cover;" />
+          </div>
+          <div class="col-md-6">
+            <div class="badge bg-success mb-2">{{ selectedProduct.category | uppercase }}</div>
+            <div class="mb-2 text-warning">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+              <span class="text-muted ms-2 small">({{ selectedProduct.rating }} Rating)</span>
+            </div>
+            <h3 class="fw-bold text-success mb-3">${{ selectedProduct.price.toFixed(2) }}</h3>
+            <p class="text-muted mb-4">{{ selectedProduct.description }}</p>
+
+            <!-- Quantity Selector -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <span class="fw-semibold text-dark">Quantity:</span>
+              <div class="input-group" style="width: 130px;">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="modalQuantity = modalQuantity > 1 ? modalQuantity - 1 : 1"
+                >
+                  -
+                </button>
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  [(ngModel)]="modalQuantity"
+                  name="modalQuantity"
+                  min="1"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="modalQuantity = modalQuantity + 1"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Add to Cart Modal Action -->
+            <button class="btn btn-success btn-lg w-100 rounded-pill fw-bold" (click)="addModalToCart()">
+              <i class="fa-solid fa-cart-shopping me-2"></i> Add {{ modalQuantity }} to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

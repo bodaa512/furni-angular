@@ -1,0 +1,288 @@
+<!-- Hero Header -->
+<div class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="text-white fw-bold display-4 mb-2">Shopping Cart</h1>
+        <p class="text-white-50 mb-0">Review your selected modern furniture items and proceed to checkout.</p>
+      </div>
+      <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-lg-end mb-0">
+            <li class="breadcrumb-item"><a routerLink="/home" class="text-white-50 text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a routerLink="/shop" class="text-white-50 text-decoration-none">Shop</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Cart</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Content Section -->
+<div class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Active Cart with Items -->
+    <div class="row g-4" *ngIf="cartService.cartItems().length > 0; else emptyCart">
+      
+      <!-- Cart Items Table Column -->
+      <div class="col-lg-8">
+        <div class="card border-0 rounded-4 shadow-sm overflow-hidden p-3 bg-white">
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0">
+              <thead class="border-bottom">
+                <tr class="text-muted small text-uppercase">
+                  <th scope="col" style="min-width: 80px;">Image</th>
+                  <th scope="col" style="min-width: 180px;">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col" style="min-width: 130px;">Quantity</th>
+                  <th scope="col">Total</th>
+                  <th scope="col" class="text-end">Remove</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of cartService.cartItems()" class="border-bottom">
+                  <td>
+                    <img [src]="item.product.image" [alt]="item.product.name" class="img-fluid rounded-3 bg-light shadow-sm" style="width: 70px; height: 70px; object-fit: cover;" />
+                  </td>
+                  <td>
+                    <h6 class="fw-bold text-dark mb-0">{{ item.product.name }}</h6>
+                    <small class="text-muted text-uppercase">{{ item.product.category }}</small>
+                  </td>
+                  <td>
+                    <span class="fw-semibold text-dark">${{ item.product.price.toFixed(2) }}</span>
+                  </td>
+                  <td>
+                    <div class="input-group input-group-sm" style="width: 110px;">
+                      <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        (click)="cartService.updateQuantity(item.product.id, item.quantity - 1)"
+                      >
+                        -
+                      </button>
+                      <input
+                        type="text"
+                        readonly
+                        class="form-control text-center bg-white"
+                        [value]="item.quantity"
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        (click)="cartService.updateQuantity(item.product.id, item.quantity + 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </td>
+                  <td>
+                    <strong class="text-success">${{ (item.product.price * item.quantity).toFixed(2) }}</strong>
+                  </td>
+                  <td class="text-end">
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm rounded-circle"
+                      title="Remove from Cart"
+                      (click)="cartService.removeFromCart(item.product.id)"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+            <a routerLink="/shop" class="btn btn-outline-dark rounded-pill px-4">
+              <i class="fa-solid fa-arrow-left me-2"></i> Continue Shopping
+            </a>
+            <button class="btn btn-outline-danger rounded-pill px-3" (click)="cartService.clearCart()">
+              <i class="fa-solid fa-trash-can me-1"></i> Clear Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Coupon Code Box -->
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mt-4">
+          <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-tag text-warning me-2"></i>Have a Discount Coupon?</h6>
+          <div class="row g-2">
+            <div class="col-sm-8">
+              <input
+                type="text"
+                class="form-control form-control-lg text-uppercase"
+                placeholder="Try 'FURNI20' for 20% off"
+                [(ngModel)]="couponCode"
+                name="couponCode"
+              />
+            </div>
+            <div class="col-sm-4">
+              <button class="btn btn-dark btn-lg w-100 rounded-3 fw-bold" (click)="applyCoupon()">
+                Apply Coupon
+              </button>
+            </div>
+          </div>
+          <div *ngIf="couponSuccess" class="alert alert-success mt-3 py-2 small mb-0">
+            <i class="fa-solid fa-circle-check me-1"></i> {{ couponSuccess }}
+          </div>
+          <div *ngIf="couponError" class="alert alert-danger mt-3 py-2 small mb-0">
+            <i class="fa-solid fa-circle-exclamation me-1"></i> {{ couponError }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary Card Column -->
+      <div class="col-lg-4">
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white sticky-top" style="top: 100px;">
+          <h5 class="fw-bold text-dark mb-4 pb-2 border-bottom">Cart Totals</h5>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Subtotal ({{ cartService.totalItemsCount() }} items)</span>
+            <span class="fw-semibold text-dark">${{ cartService.subtotalPrice().toFixed(2) }}</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Estimated Shipping</span>
+            <span class="fw-semibold" [class.text-success]="cartService.shippingFee() === 0">
+              {{ cartService.shippingFee() === 0 ? 'FREE' : ('$' + cartService.shippingFee().toFixed(2)) }}
+            </span>
+          </div>
+
+          <div *ngIf="couponDiscount() > 0" class="d-flex justify-content-between mb-2 text-success">
+            <span>Coupon Discount ({{ couponDiscount() }}%)</span>
+            <span>-${{ (cartService.totalPrice() * (couponDiscount() / 100)).toFixed(2) }}</span>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold text-dark fs-5">Order Total</span>
+            <span class="fw-bold text-success fs-4">${{ finalTotal().toFixed(2) }}</span>
+          </div>
+
+          <button class="btn btn-success btn-lg w-100 rounded-pill fw-bold py-3 shadow" (click)="openCheckout()">
+            <i class="fa-solid fa-lock me-2"></i> Proceed to Checkout
+          </button>
+
+          <div class="text-center mt-3 small text-muted">
+            <i class="fa-solid fa-shield-halved me-1 text-success"></i> 100% Safe & Secure Checkout
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty Cart State -->
+    <ng-template #emptyCart>
+      <div class="text-center py-5 bg-white rounded-4 shadow-sm my-4">
+        <div class="mb-4">
+          <i class="fa-solid fa-cart-arrow-down fs-1 text-muted" style="font-size: 4rem !important;"></i>
+        </div>
+        <h3 class="fw-bold text-dark">Your Cart is Currently Empty</h3>
+        <p class="text-muted mb-4">Looks like you haven't added any designer furniture items to your cart yet.</p>
+        <a routerLink="/shop" class="btn btn-success btn-lg rounded-pill px-5 fw-bold">
+          Start Shopping Now
+        </a>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div *ngIf="showCheckoutModal" class="modal-backdrop fade show" style="z-index: 1050;"></div>
+<div
+  *ngIf="showCheckoutModal"
+  class="modal show d-block"
+  tabindex="-1"
+  style="z-index: 1055;"
+  (click)="closeCheckout()"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+
+      <!-- Modal Header -->
+      <div class="modal-header bg-success text-white p-4">
+        <h5 class="modal-title fw-bold">
+          <i class="fa-solid fa-credit-card me-2"></i> Complete Your Order
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeCheckout()"></button>
+      </div>
+
+      <!-- Modal Body (Before Completion) -->
+      <div class="modal-body p-4" *ngIf="!orderCompleted">
+        <form (ngSubmit)="confirmOrder()">
+          <h6 class="fw-bold text-dark mb-3">Shipping Address Details</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Full Name</label>
+              <input type="text" class="form-control" [(ngModel)]="checkoutForm.fullName" name="fullName" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Phone Number</label>
+              <input type="tel" class="form-control" [(ngModel)]="checkoutForm.phone" name="phone" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small fw-semibold">Delivery Address</label>
+              <input type="text" class="form-control" [(ngModel)]="checkoutForm.address" name="address" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">City</label>
+              <input type="text" class="form-control" [(ngModel)]="checkoutForm.city" name="city" required />
+            </div>
+          </div>
+
+          <h6 class="fw-bold text-dark mt-4 mb-3">Payment Method</h6>
+          <div class="row g-2 mb-4">
+            <div class="col-md-6">
+              <div class="form-check p-3 border rounded-3 bg-light">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod" [(ngModel)]="checkoutForm.paymentMethod" checked />
+                <label class="form-check-label fw-semibold" for="cod">
+                  <i class="fa-solid fa-money-bill-wave text-success me-2"></i> Cash on Delivery (COD)
+                </label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-check p-3 border rounded-3 bg-light">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="card" value="card" [(ngModel)]="checkoutForm.paymentMethod" />
+                <label class="form-check-label fw-semibold" for="card">
+                  <i class="fa-brands fa-cc-visa text-primary me-2"></i> Credit / Debit Card
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold text-dark">Total Amount to Pay:</span>
+            <span class="fw-bold text-success fs-4">${{ finalTotal().toFixed(2) }}</span>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold">
+            <i class="fa-solid fa-check me-2"></i> Place Order Now
+          </button>
+        </form>
+      </div>
+
+      <!-- Modal Body (After Order Completed) -->
+      <div class="modal-body text-center p-5" *ngIf="orderCompleted">
+        <div class="mb-4">
+          <i class="fa-solid fa-circle-check text-success" style="font-size: 5rem;"></i>
+        </div>
+        <h3 class="fw-bold text-dark mb-2">Order Confirmed Successfully!</h3>
+        <p class="text-muted mb-4">
+          Thank you, <strong>{{ checkoutForm.fullName }}</strong>! Your order reference is:
+          <span class="badge bg-dark fs-6 ms-1">{{ orderId }}</span>
+        </p>
+        <p class="small text-muted mb-4">
+          We will deliver your furniture to <strong>{{ checkoutForm.address }}, {{ checkoutForm.city }}</strong> within 2-4 business days.
+        </p>
+        <button class="btn btn-success rounded-pill px-5 fw-bold" (click)="closeCheckout()" routerLink="/shop">
+          Continue Exploring
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

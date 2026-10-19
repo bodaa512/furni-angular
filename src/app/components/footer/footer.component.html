@@ -1,0 +1,132 @@
+<!-- Start Footer Section -->
+<footer class="footer-section">
+  <div class="container position-relative">
+    <div class="sofa-img d-none d-lg-block">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop" alt="Sofa decoration" class="img-fluid rounded-4 shadow-sm" style="max-width: 320px;" />
+    </div>
+
+    <!-- Newsletter Subscription Form -->
+    <div class="row mb-5">
+      <div class="col-lg-8">
+        <div class="subscription-form p-4 rounded-4 bg-light shadow-sm">
+          <h4 class="d-flex align-items-center mb-3 text-dark fw-bold">
+            <i class="fa-regular fa-envelope me-2 text-success"></i>
+            <span>Subscribe to Newsletter</span>
+          </h4>
+
+          <div *ngIf="subscribed" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> Thank you for subscribing! Check your inbox for exclusive deals.
+          </div>
+
+          <form (ngSubmit)="onSubscribe()" class="row g-2 align-items-center">
+            <div class="col-sm-5">
+              <input
+                type="text"
+                class="form-control form-control-lg rounded-pill"
+                placeholder="Enter your name"
+                [(ngModel)]="subscriberName"
+                name="subscriberName"
+              />
+            </div>
+            <div class="col-sm-5">
+              <input
+                type="email"
+                required
+                class="form-control form-control-lg rounded-pill"
+                placeholder="Enter your email"
+                [(ngModel)]="subscriberEmail"
+                name="subscriberEmail"
+              />
+            </div>
+            <div class="col-sm-2">
+              <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill" title="Send">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Links Grid -->
+    <div class="row g-5 mb-5">
+      <div class="col-lg-4">
+        <div class="mb-4">
+          <a routerLink="/home" class="footer-logo text-decoration-none fw-bold fs-2 text-dark">Furni<span class="text-warning">.</span></a>
+        </div>
+        <p class="mb-4 text-muted">
+          Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
+        </p>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 38px; height: 38px;"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 38px; height: 38px;"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 38px; height: 38px;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 38px; height: 38px;"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-6 col-sm-6 col-md-3">
+            <h6 class="fw-bold text-dark mb-3">Company</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">About us</a></li>
+              <li><a routerLink="/shop" class="text-muted text-decoration-none hover-link">Services</a></li>
+              <li><a routerLink="/home" class="text-muted text-decoration-none hover-link">Blog</a></li>
+              <li><a routerLink="/contact" class="text-muted text-decoration-none hover-link">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-sm-6 col-md-3">
+            <h6 class="fw-bold text-dark mb-3">Support</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+              <li><a routerLink="/contact" class="text-muted text-decoration-none hover-link">Support Center</a></li>
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">Knowledge Base</a></li>
+              <li><a routerLink="/contact" class="text-muted text-decoration-none hover-link">Live Chat</a></li>
+              <li><a routerLink="/contact" class="text-muted text-decoration-none hover-link">FAQs</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-sm-6 col-md-3">
+            <h6 class="fw-bold text-dark mb-3">Legal</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">Jobs & Careers</a></li>
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">Our Team</a></li>
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">Leadership</a></li>
+              <li><a routerLink="/about" class="text-muted text-decoration-none hover-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-sm-6 col-md-3">
+            <h6 class="fw-bold text-dark mb-3">Top Products</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+              <li><a routerLink="/shop" class="text-muted text-decoration-none hover-link">Nordic Chair</a></li>
+              <li><a routerLink="/shop" class="text-muted text-decoration-none hover-link">Kruzo Aero</a></li>
+              <li><a routerLink="/shop" class="text-muted text-decoration-none hover-link">Ergonomic Chair</a></li>
+              <li><a routerLink="/shop" class="text-muted text-decoration-none hover-link">Modern Sofa</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-top pt-4">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start mb-2 mb-lg-0">
+          <p class="mb-0 text-muted small">
+            Copyright &copy; {{ currentYear }}. All Rights Reserved. &mdash; Furni Modern Furniture Studio
+          </p>
+        </div>
+        <div class="col-lg-6 text-center text-lg-end">
+          <ul class="list-unstyled d-inline-flex gap-4 mb-0 small text-muted">
+            <li><a routerLink="/about" class="text-muted text-decoration-none">Terms &amp; Conditions</a></li>
+            <li><a routerLink="/about" class="text-muted text-decoration-none">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- End Footer Section -->

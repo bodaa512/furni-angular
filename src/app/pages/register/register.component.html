@@ -1,0 +1,151 @@
+<div class="auth-page py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-8 col-xl-7">
+        <div class="card auth-card border-0 shadow-lg rounded-4 overflow-hidden">
+          
+          <!-- Card Header Banner -->
+          <div class="auth-header text-center p-4 text-white">
+            <h2 class="fw-bold mb-1">Furni<span class="text-warning">.</span></h2>
+            <p class="mb-0 text-white-50">Create your new account & start shopping furniture</p>
+          </div>
+
+          <div class="card-body p-4 p-md-5 bg-white">
+
+            <!-- Alerts -->
+            <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center mb-4 rounded-3" role="alert">
+              <i class="fa-solid fa-triangle-exclamation me-2 fs-5"></i>
+              <div>{{ errorMessage }}</div>
+            </div>
+
+            <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center mb-4 rounded-3" role="alert">
+              <i class="fa-solid fa-circle-check me-2 fs-5"></i>
+              <div>{{ successMessage }}</div>
+            </div>
+
+            <form (ngSubmit)="onSubmit()">
+              <div class="row g-3">
+                <!-- Full Name -->
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold text-dark">Full Name <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i class="fa-regular fa-user"></i></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="e.g. John Doe"
+                      [(ngModel)]="name"
+                      name="name"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold text-dark">Phone Number</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-phone"></i></span>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      placeholder="+20 1xx xxx xxxx"
+                      [(ngModel)]="phone"
+                      name="phone"
+                    />
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-12">
+                  <label class="form-label fw-semibold text-dark">Email Address <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i class="fa-regular fa-envelope"></i></span>
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="your.email@example.com"
+                      [(ngModel)]="email"
+                      name="email"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Password -->
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold text-dark">Password <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-lock"></i></span>
+                    <input
+                      type="password"
+                      class="form-control"
+                      placeholder="Min 6 characters"
+                      [(ngModel)]="password"
+                      name="password"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold text-dark">Confirm Password <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-shield-halved"></i></span>
+                    <input
+                      type="password"
+                      class="form-control"
+                      placeholder="Repeat password"
+                      [(ngModel)]="confirmPassword"
+                      name="confirmPassword"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Terms & Conditions Checkbox -->
+                <div class="col-12 my-3">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="agreeTerms"
+                      [(ngModel)]="agreeTerms"
+                      name="agreeTerms"
+                      required
+                    />
+                    <label class="form-check-label text-muted small" for="agreeTerms">
+                      I agree to the <a href="javascript:void(0)" class="text-success">Terms of Service</a> & <a href="javascript:void(0)" class="text-success">Privacy Policy</a>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="col-12">
+                  <button
+                    type="submit"
+                    class="btn btn-furni w-100 btn-lg rounded-pill fw-bold text-white mb-2"
+                    [disabled]="loading"
+                  >
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    <i *ngIf="!loading" class="fa-solid fa-user-plus me-2"></i>
+                    Register Account
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="text-center mt-4 pt-2 border-top">
+              <p class="text-muted mb-0">
+                Already have an account?
+                <a routerLink="/login" class="fw-bold text-success text-decoration-none ms-1">Sign In here</a>
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
